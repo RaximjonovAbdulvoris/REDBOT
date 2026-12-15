@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+*.pyc
+runtime/
+bot_persistence*
+*.sqlite3*
+*.backup*
+.pytest_cache/
+.ruff_cache/
