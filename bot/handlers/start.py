@@ -16,9 +16,9 @@ MENU_REGION = "Hududni almashtirish"  # Compatibility with old clients only.
 
 def main_keyboard(region=TASHKENT):
     return ReplyKeyboardMarkup([
-        [menu_button(MENU_DRIVER, "success", icon="DRIVER", emoji="🚕")],
-        [menu_button(MENU_BRAND, icon="BRAND", emoji="🎨"), menu_button(MENU_SPECTRE, icon="SPECTRE", emoji="⚡")],
-        [menu_button(MENU_CONTACT, icon="CONTACT", emoji="📞"), menu_button(MENU_OFFICE, icon="LOCATION", emoji="📍")],
+        [menu_button("🚕 " + MENU_DRIVER, "success", icon="DRIVER")],
+        [menu_button("🎨 " + MENU_BRAND, icon="BRAND"), menu_button("⚡ " + MENU_SPECTRE, icon="SPECTRE")],
+        [menu_button("📞 " + MENU_CONTACT, icon="CONTACT"), menu_button("📍 " + MENU_OFFICE, icon="LOCATION")],
     ], resize_keyboard=True)
 
 MAIN_KEYBOARD = main_keyboard()
@@ -28,7 +28,7 @@ async def show_menu(update, context):
         return ConversationHandler.END
     get_region(context)
     await update.effective_message.reply_text(
-        "🚕 <b>RED TAXI</b>\n\nUlanish, brendlash yoki Spectre Energy bo‘yicha arizangizni yuboring.\n\nKerakli bo‘limni tanlang:",
+        "🚕 <b>RED TAXI botiga xush kelibsiz!</b>\n\nBu yerda taksoparkimizga ulanish, avtomobilingizni brendlash yoki Spectre Energy bo‘yicha ariza yuborishingiz mumkin.\n\n📝 <b>Ulanish uchun ariza</b> — ma’lumot va hujjatlaringizni yuboring.\n🎨 <b>Brend ariza</b> — avtomobilni brendlash uchun murojaat qiling.\n⚡ <b>Spectre Energy</b> — tegishli arizani to‘ldiring.\n📞 <b>Bog‘lanish</b> — operatorimiz bilan aloqa qiling.\n📍 <b>Ofis manzili</b> — ofis ma’lumotlarini ko‘ring.\n\nKerakli bo‘limni tanlang:",
         parse_mode="HTML", reply_markup=main_keyboard())
     return ConversationHandler.END
 
